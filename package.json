@@ -1,0 +1,34 @@
+{
+  "name": "fth-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:data": "node --experimental-strip-types scripts/build-hymns.ts && node --experimental-strip-types scripts/build-bible.ts",
+    "build": "npm run build:data && tsc -b && vite build && cp dist/index.html dist/404.html",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist -b gh-pages --dotfiles"
+  },
+  "dependencies": {
+    "fuse.js": "^7.1.0",
+    "idb-keyval": "^6.3.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "gh-pages": "^6.3.0",
+    "oxlint": "^1.64.0",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.8",
+    "vite-plugin-pwa": "^1.2.0"
+  }
+}
