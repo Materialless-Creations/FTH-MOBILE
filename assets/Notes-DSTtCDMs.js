@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dl_DZoUm.js";import{f as t,n}from"./router-BU9YPPt8.js";import{c as r,l as i,o as a,r as o,s}from"./index-DUO47Jp6.js";var c=e(t(),1),l=o(),u=`Welcome to Notes`,d=`This is your local-first study notebook.
+import{n as e}from"./rolldown-runtime-Dl_DZoUm.js";import{f as t,n}from"./router-BU9YPPt8.js";import{c as r,l as i,o as a,r as o,s}from"./index-BgxN1Kll.js";var c=e(t(),1),l=o(),u=`Welcome to Notes`,d=`This is your local-first study notebook.
 
 - Notes are saved on this device (IndexedDB).
 - Type a hymn reference like Hymn 47 to link it.
