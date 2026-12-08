@@ -73,8 +73,8 @@ export default function Bible() {
             {verses.map(v => (
               <span key={v.v} className="group relative">
                 {v.h && <span className="mb-3 mt-8 block font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-muted">{v.h}</span>}
-                <button onClick={() => setAction({ v, book, ch: selCh })} className="cursor-pointer border-0 bg-transparent p-0 text-left align-baseline text-inherit hover:bg-accent/10 rounded-[4px]">
-                  <sup className="mr-1 select-none font-sans text-[0.62em] font-semibold text-accent/90">{v.v}</sup>
+                <button onClick={() => setAction({ v, book, ch: selCh })} className="cursor-pointer border-0 bg-transparent p-0 text-left text-inherit hover:bg-accent/10 rounded-[4px]">
+                  <span className="mr-1.5 select-none font-sans text-[0.72em] font-bold text-accent" style={{ verticalAlign: 'super', fontSize: '0.72em', lineHeight: 0 }}>{v.v}</span>
                   <span className={v.r ? 'text-[#f0b4b7]' : ''}>{v.t} </span>
                 </button>
               </span>
