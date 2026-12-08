@@ -64,16 +64,20 @@ export default function HymnDetail() {
           <div key={si} className="mb-8 last:mb-0">
             {s.type === 'chorus' && <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-accent">Chorus</p>}
             {s.type === 'refrain' && <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-accent">Refrain</p>}
-            {s.type === 'amen' ? <p className="serif italic text-muted">Amen.</p> : s.lines.map((l, li) => {
-              const dim = part !== 'All' && l.cue && !matchesPart(l.cue)
-              const hi = part !== 'All' && l.cue && matchesPart(l.cue)
-              const showNum = s.type === 'verse' && s.number != null && li === 0
-              return <p key={li} className={`mb-1.5 ${dim ? 'text-muted/35' : 'text-fg'} ${hi ? 'text-fg' : ''}`}>
-                {showNum && <span className="mr-2 inline-block min-w-[1.1em] select-none font-sans text-[0.72em] font-bold text-accent align-[0.2em]">{s.number}.</span>}
-                {l.cue && <span className={`mr-2 font-sans text-[0.72em] font-semibold uppercase tracking-[0.06em] ${hi ? 'text-accent' : 'text-muted/80'}`}>{l.cue}:</span>}
-                <span>{l.text}</span>
-              </p>
-            })}
+            {s.type === 'amen' ? <p className="serif italic text-muted">Amen.</p> : (
+              <div className={s.type === 'chorus' || s.type === 'refrain' ? 'pl-1' : ''}>
+                {s.lines.map((l, li) => {
+                  const dim = part !== 'All' && l.cue && !matchesPart(l.cue)
+                  const hi = part !== 'All' && l.cue && matchesPart(l.cue)
+                  const showNum = s.type === 'verse' && s.number != null && li === 0
+                  return <p key={li} className={`mb-1.5 leading-[1.85] ${dim ? 'text-muted/35' : 'text-fg'} ${hi ? 'text-fg' : ''}`}>
+                    {showNum && <span className="mr-2 inline-block min-w-[1.1em] select-none font-sans font-bold align-[0.1em]" style={{color:'#E12D39', fontSize:'0.78em'}}>{s.number}.</span>}
+                    {l.cue && <span className={`mr-2 font-sans text-[0.72em] font-semibold uppercase tracking-[0.06em] ${hi ? 'text-accent' : 'text-muted/80'}`}>{l.cue}:</span>}
+                    <span>{l.text}</span>
+                  </p>
+                })}
+              </div>
+            )}
           </div>
         ))}
       </div>

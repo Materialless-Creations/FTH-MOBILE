@@ -71,12 +71,12 @@ export default function Bible() {
         ) : (
           <div className="reader-text text-fg">
             {verses.map(v => (
-              <span key={v.v} className="group relative">
+              <span key={v.v}>
                 {v.h && <span className="mb-3 mt-8 block font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-muted">{v.h}</span>}
-                <button onClick={() => setAction({ v, book, ch: selCh })} className="cursor-pointer border-0 bg-transparent p-0 text-left text-inherit hover:bg-accent/10 rounded-[4px]">
-                  <span className="mr-1.5 select-none font-sans text-[0.72em] font-bold text-accent" style={{ verticalAlign: 'super', fontSize: '0.72em', lineHeight: 0 }}>{v.v}</span>
+                <span role="button" tabIndex={0} onClick={() => setAction({ v, book, ch: selCh })} onKeyDown={(e)=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault(); setAction({ v, book, ch: selCh })}}} className="cursor-pointer rounded-[3px] hover:bg-accent/10">
+                  <sup className="mr-1 select-none font-sans font-bold text-accent" style={{ fontSize: '0.68em', lineHeight: 0 }}>{v.v}</sup>
                   <span className={v.r ? 'text-[#f0b4b7]' : ''}>{v.t} </span>
-                </button>
+                </span>
               </span>
             ))}
           </div>

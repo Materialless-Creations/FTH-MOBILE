@@ -94,6 +94,31 @@ function parseLine(raw: string): Line {
   return { cue, text: text.slice(m[0].length).trim() || text }
 }
 
+function shouldJoin(prev: string, next: string): boolean {
+  const p = prev.trim(); const n = next.trim()
+  if (!p || !n) return false
+  if (/[.!?;:"\u201d]$/.test(p)) return false
+  if (/^[\"\'(\[]/.test(n)) return false
+  if (/^[a-z]/.test(n)) return true
+  // obvious continuations when previous line has no terminal punctuation
+  if (/^(and|or|but|than|that|who|whose|which|while|as|to|for|of|in|with|from|upon|into|thro\'|through)\b/i.test(n) && !/[,:;!?]$/.test(p)) return true
+  return false
+}
+
+function pushLine(stanza: Stanza, line: Line) {
+  const prev = stanza.lines[stanza.lines.length - 1]
+  if (prev && !prev.cue && !line.cue && shouldJoin(prev.text, line.text)) {
+    prev.text = (prev.text + ' ' + line.text).replace(/\s{2,}/g, ' ').trim()
+    return
+  }
+  // also join if previous ended with no punctuation and current continues same cue? rare
+  if (prev && prev.cue && line.cue && prev.cue === line.cue && shouldJoin(prev.text, line.text)) {
+    prev.text = (prev.text + ' ' + line.text).replace(/\s{2,}/g, ' ').trim()
+    return
+  }
+  stanza.lines.push(line)
+}
+
 function parseHymnBlock(block: string): Hymn | null {
   const lines = block.split(/\r?\n/)
   const head = lines[0]?.match(/^##\s+(\d+)\.\s+(.+?)(?:\s+\(([^)]+)\))?\s*$/)
@@ -127,11 +152,11 @@ function parseHymnBlock(block: string): Hymn | null {
       flush(); verseNum = Number(verseMatch[1])
       current = { number: verseNum, type: 'verse', lines: [] }
       const rest = verseMatch[2].trim()
-      if (rest) current.lines.push(parseLine(rest))
+      if (rest) pushLine(current, parseLine(rest))
       continue
     }
     if (!current) { verseNum += 1; current = { number: verseNum, type: 'verse', lines: [] } }
-    current.lines.push(parseLine(trimmed))
+    pushLine(current, parseLine(trimmed))
   }
   flush()
 
