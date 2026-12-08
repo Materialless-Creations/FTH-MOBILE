@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/FTH-MOBILE/sw.js', { scope: '/FTH-MOBILE/' })})}
