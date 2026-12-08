@@ -67,7 +67,9 @@ export default function HymnDetail() {
             {s.type === 'amen' ? <p className="serif italic text-muted">Amen.</p> : s.lines.map((l, li) => {
               const dim = part !== 'All' && l.cue && !matchesPart(l.cue)
               const hi = part !== 'All' && l.cue && matchesPart(l.cue)
+              const showNum = s.type === 'verse' && s.number != null && li === 0
               return <p key={li} className={`mb-1.5 ${dim ? 'text-muted/35' : 'text-fg'} ${hi ? 'text-fg' : ''}`}>
+                {showNum && <span className="mr-2 inline-block min-w-[1.1em] select-none font-sans text-[0.72em] font-bold text-accent align-[0.2em]">{s.number}.</span>}
                 {l.cue && <span className={`mr-2 font-sans text-[0.72em] font-semibold uppercase tracking-[0.06em] ${hi ? 'text-accent' : 'text-muted/80'}`}>{l.cue}:</span>}
                 <span>{l.text}</span>
               </p>
