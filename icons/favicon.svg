@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#121212"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-  <text x="32" y="35" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="22" fill="#FFFFFF" letter-spacing="1">FTH</text>
-  <rect x="22" y="46" width="20" height="2.5" rx="1.25" fill="#E12D39"/>
+  <rect width="64" height="64" rx="14" fill="#090723"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"/>
+  <text x="32" y="34" dominant-baseline="middle" text-anchor="middle" font-family="'DM Sans','Inter',sans-serif" font-weight="700" font-size="20" fill="#FFFFFF" letter-spacing="0.5">FTH</text>
+  <text x="32" y="45" dominant-baseline="middle" text-anchor="middle" font-family="'DM Sans','Inter',sans-serif" font-weight="500" font-size="4.2" fill="#FF7645" letter-spacing="0.6">HYMNBOOK</text>
+  <rect x="24" y="51" width="16" height="2" rx="1" fill="#FF7645"/>
 </svg>
