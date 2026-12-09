@@ -4,6 +4,7 @@ import { usePrefs } from '../lib/prefs-context'
 import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
 import { HomeIcon, BibleIcon, HymnIcon, NotesIcon, HeartIcon, SearchIcon, JumpIcon, MenuIcon, CloseIcon } from './icons'
+import Onboarding from './Onboarding'
 import Fuse from 'fuse.js'
 
 const nav = [
@@ -71,6 +72,7 @@ export default function Layout() {
       {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
       {jumpOpen && <JumpModal onClose={() => setJumpOpen(false)} />}
       {menuOpen && <SettingsDrawer onClose={() => setMenuOpen(false)} prefs={prefs} setPrefs={setPrefs} />}
+      <Onboarding />
     </div>
   )
 }

@@ -44,6 +44,16 @@ export default function About() {
       </p>
     </section>
 
+    <section className="card">
+      <h2 className="serif text-[26px] font-semibold text-fg">Feedback &amp; Support</h2>
+      <p className="mt-3 text-[15px] leading-7 text-fg/80">
+        Found a bug or have a suggestion? We'd love to hear from you.
+      </p>
+      <div className="mt-4">
+        <a href="mailto:feedback@fthmobile.app?subject=FTH%20Mobile%20Feedback" className="pill-primary no-underline">Send Feedback</a>
+      </div>
+    </section>
+
     <div className="pt-2">
       <Link to="/" className="pill-outline no-underline">Back to Home</Link>
     </div>

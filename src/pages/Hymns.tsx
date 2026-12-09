@@ -10,6 +10,7 @@ export default function Hymns() {
   const [cats, setCats] = useState<Category[]>([])
   const [q, setQ] = useState('')
   const [loading, setLoading] = useState(true)
+  const [view, setView] = useState<'category' | 'alpha'>('category')
   const activeCat = Number(params.get('category') || 0)
 
   useEffect(() => { loadHymns().then(d => { setHymns(d.hymns); setCats(d.categories) }).finally(() => setLoading(false)) }, [])
@@ -19,12 +20,16 @@ export default function Hymns() {
     let list = hymns
     if (activeCat) list = list.filter(h => h.categoryId === activeCat)
     const t = q.trim()
-    if (!t) return list
+    if (!t) {
+      const base = list
+      return view === 'alpha' ? [...base].sort((a, b) => a.title.localeCompare(b.title)) : base
+    }
     if (/^\d+$/.test(t)) return list.filter(h => String(h.number).includes(t) || h.number === Number(t))
     // search within category subset
     const f = new Fuse(list, { keys: ['number','title','firstLine'], threshold: 0.32, ignoreLocation: true, minMatchCharLength: 2 })
-    return f.search(t, { limit: 200 }).map(r => r.item)
-  }, [hymns, activeCat, q, fuse])
+    const res = f.search(t, { limit: 200 }).map(r => r.item)
+    return view === 'alpha' ? [...res].sort((a, b) => a.title.localeCompare(b.title)) : res
+  }, [hymns, activeCat, q, fuse, view])
 
   const setCat = (id: number) => { const next = new URLSearchParams(params); if (id) next.set('category', String(id)); else next.delete('category'); setParams(next) }
 
@@ -40,6 +45,10 @@ export default function Hymns() {
       </div>
     </div>
 
+    <div className="mb-4 flex flex-wrap items-center gap-2">
+      <button onClick={() => setView('category')} className={`pill-topic ${view==='category'?'active':''}`}>By category</button>
+      <button onClick={() => setView('alpha')} className={`pill-topic ${view==='alpha'?'active':''}`}>A–Z</button>
+    </div>
     <div className="hide-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
       <button onClick={() => setCat(0)} className={`pill-topic ${activeCat===0?'active':''}`}>All hymns</button>
       {cats.map(c => <button key={c.id} onClick={() => setCat(c.id)} className={`pill-topic ${activeCat===c.id?'active':''}`}>{c.name}</button>)}
