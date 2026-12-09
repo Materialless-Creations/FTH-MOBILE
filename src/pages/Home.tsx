@@ -101,6 +101,7 @@ export default function Home() {
     <footer className="px-2 pb-6 pt-8 text-center text-[12px] leading-6 text-muted">
       <p className="serif text-[16px] text-fg/80">Faith Tabernacle Congregation Hymns</p>
       <p className="mt-1">1,000 hymns · Arranged by Mark C. Agorson · Built for everyone, 100% free.</p>
+      <p className="mt-3"><Link to="/about" className="text-muted no-underline hover:text-fg">About this app</Link></p>
     </footer>
   </div>
 }

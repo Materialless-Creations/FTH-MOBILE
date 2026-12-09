@@ -3,13 +3,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePrefs } from '../lib/prefs-context'
 import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
-import { HomeIcon, BibleIcon, HymnIcon, NotesIcon, SearchIcon, JumpIcon, MenuIcon, CloseIcon } from './icons'
+import { HomeIcon, BibleIcon, HymnIcon, NotesIcon, HeartIcon, SearchIcon, JumpIcon, MenuIcon, CloseIcon } from './icons'
 import Fuse from 'fuse.js'
 
 const nav = [
   { to: '/', label: 'Home', icon: HomeIcon },
   { to: '/bible', label: 'Bible', icon: BibleIcon },
   { to: '/hymns', label: 'Hymns', icon: HymnIcon },
+  { to: '/favorites', label: 'Saved', icon: HeartIcon },
   { to: '/notes', label: 'Notes', icon: NotesIcon },
 ]
 
@@ -56,7 +57,7 @@ export default function Layout() {
       </main>
 
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-canvas/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-lg grid-cols-4 px-2">
+        <div className="mx-auto grid max-w-lg grid-cols-5 px-2">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
               `flex flex-col items-center gap-1 py-3 text-[11px] font-medium tracking-[0.01em] no-underline transition-colors ${isActive ? 'text-fg' : 'text-muted hover:text-fg'}`

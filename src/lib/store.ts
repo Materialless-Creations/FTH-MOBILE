@@ -35,6 +35,18 @@ export async function cachedJSON<T>(key: string, url: string): Promise<T> {
   return data
 }
 
+export const FAVORITES_KEY = 'fth:favorites'
+export function loadFavorites(): number[] {
+  try { const raw = localStorage.getItem(FAVORITES_KEY); if (!raw) return []; const arr = JSON.parse(raw); return Array.isArray(arr) ? arr.filter((n: any) => typeof n === 'number') : [] } catch { return [] }
+}
+export function saveFavorites(nums: number[]) { try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(nums)) } catch { /* ignore */ } }
+export function toggleFavorite(n: number): number[] {
+  const cur = loadFavorites()
+  const next = cur.includes(n) ? cur.filter(x => x !== n) : [...cur, n]
+  saveFavorites(next)
+  return next
+}
+export function isFavorite(n: number): boolean { return loadFavorites().includes(n) }
 export function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36) }
 
 export function formatDate(ts: number) {

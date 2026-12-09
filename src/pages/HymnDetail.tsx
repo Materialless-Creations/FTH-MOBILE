@@ -4,6 +4,7 @@ import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
 import { ChevronLeft, ChevronRight } from '../components/icons'
 import { usePrefs } from '../lib/prefs-context'
+import { isFavorite, toggleFavorite } from '../lib/store'
 
 const PARTS = ['All', 'Sop', 'Alto', 'Tenor', 'Bass', 'ATB'] as const
 
@@ -15,9 +16,11 @@ export default function HymnDetail() {
   const [hymns, setHymns] = useState<Hymn[]>([])
   const [part, setPart] = useState<typeof PARTS[number]>('All')
   const [loading, setLoading] = useState(true)
+  const [fav, setFav] = useState(false)
 
   useEffect(() => { loadHymns().then(d => setHymns(d.hymns)).finally(() => setLoading(false)) }, [])
   useEffect(() => { if (n >= 1 && n <= 1000) setPrefs(p => ({ ...p, lastHymn: n })) }, [n, setPrefs])
+  useEffect(() => { setFav(isFavorite(n)) }, [n])
 
   const hymn = useMemo(() => hymns.find(h => h.number === n) ?? null, [hymns, n])
   const prev = n > 1 ? n - 1 : null
@@ -46,9 +49,12 @@ export default function HymnDetail() {
           <h1 className="serif mt-2 text-[38px] font-semibold leading-[1.08] tracking-[-0.01em] text-fg sm:text-[52px]">{hymn.title}</h1>
           {hymn.subtopic && <p className="mt-2 text-[14px] text-muted">{hymn.subtopic}</p>}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {hymn.timeSignature && <span className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[12px] text-fg">{hymn.timeSignature}</span>}
           {hymn.keySignature && <span className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] text-muted">{hymn.keySignature}</span>}
+          <button onClick={() => { toggleFavorite(hymn.number); setFav(v => !v) }} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${fav ? 'border-accent bg-accent/10 text-accent' : 'border-line bg-surface text-muted hover:text-fg'}`} aria-label={fav ? 'Remove from favorites' : 'Add to favorites'}>
+            <span>{fav ? '♥' : '♡'}</span><span>{fav ? 'Saved' : 'Save'}</span>
+          </button>
         </div>
       </div>
     </div>

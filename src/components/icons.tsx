@@ -13,6 +13,9 @@ export function HymnIcon({ active }: P) {
 export function NotesIcon({ active }: P) {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill={s(active)} stroke="currentColor" strokeWidth={sw(active)}><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4" fill="none"/></svg>
 }
+export function HeartIcon({ active }: P) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill={s(active)} stroke="currentColor" strokeWidth={sw(active)}><path d="M12 21s-7-4.5-9.5-9C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 3.5 0 6 3.5 4 7-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+}
 export function SearchIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 }

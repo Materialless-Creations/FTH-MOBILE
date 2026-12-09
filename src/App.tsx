@@ -10,6 +10,8 @@ const Bible = lazy(() => import('./pages/Bible'))
 const Hymns = lazy(() => import('./pages/Hymns'))
 const HymnDetail = lazy(() => import('./pages/HymnDetail'))
 const Notes = lazy(() => import('./pages/Notes'))
+const About = lazy(() => import('./pages/About'))
+const Favorites = lazy(() => import('./pages/Favorites'))
 
 function Fallback() {
   return <div className="card mx-auto max-w-xl py-10 text-center text-muted">Loading…</div>
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/hymns" element={<Hymns />} />
             <Route path="/hymns/:number" element={<HymnDetail />} />
             <Route path="/notes" element={<Notes />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/about" element={<About />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
