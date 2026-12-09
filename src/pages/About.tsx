@@ -1,61 +1,34 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { ChevronLeft } from '../components/icons'
 
 export default function About() {
-  return <div className="mx-auto max-w-3xl space-y-6">
-    <div className="mb-6">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">About</p>
-      <h1 className="serif mt-2 text-[40px] font-semibold leading-tight text-fg sm:text-[52px]">About FTH Mobile</h1>
-      <p className="mt-3 text-[15px] leading-7 text-muted">A companion for worship and study — built for everyone, 100% free.</p>
+  const nav = useNavigate()
+  return <div className="mx-auto max-w-2xl">
+    <div className="flex items-center gap-3">
+      <button aria-label="Back" onClick={() => nav(-1)} className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-fg"><ChevronLeft /></button>
+      <h1 className="text-[24px] font-bold text-fg">About this App</h1>
     </div>
 
-    <section className="card">
-      <h2 className="serif text-[26px] font-semibold text-fg">Faith Tabernacle Congregation Hymnal</h2>
-      <p className="mt-3 text-[15px] leading-7 text-fg/80">
-        FTH Mobile is a fast, offline-capable Progressive Web App for the Faith Tabernacle Congregation Hymns (1–1000), arranged by Mark C. Agorson, and for Bible reading.
-      </p>
-      <p className="mt-3 text-[15px] leading-7 text-fg/80">
-        It brings Scripture and song together in one lightweight place — no account, no clutter, just the words that matter.
-      </p>
-    </section>
-
-    <section className="card">
-      <h2 className="serif text-[26px] font-semibold text-fg">Features</h2>
-      <ul className="mt-3 space-y-2 text-[15px] leading-7 text-fg/80">
-        <li>· 1,000 hymns with instant search by number, title, or lyric</li>
-        <li>· 21 canonical topical categories and hymn metadata (time/key signatures)</li>
-        <li>· Bible reader (KJV sample dataset bundled; ready for full KJV drop-in)</li>
-        <li>· Local-first notes with auto-linking (<code className="font-mono text-[12px] text-fg">Hymn 47</code>, <code className="font-mono text-[12px] text-fg">John 3:16</code>)</li>
-        <li>· Dark/light mode, adjustable reading size, offline PWA caching</li>
-        <li>· Export/import notes as JSON or Markdown</li>
-      </ul>
-    </section>
-
-    <section className="card">
-      <h2 className="serif text-[26px] font-semibold text-fg">Data &amp; Offline</h2>
-      <p className="mt-3 text-[15px] leading-7 text-fg/80">
-        Hymns and Bible data are bundled with the app and cached on your device after the first visit. Notes are stored locally in IndexedDB and never leave your device.
-      </p>
-    </section>
-
-    <section className="card">
-      <h2 className="serif text-[26px] font-semibold text-fg">Credits</h2>
-      <p className="mt-3 text-[15px] leading-7 text-fg/80">
-        Hymns arranged by Mark C. Agorson. Built with Vite + React + TypeScript + Tailwind CSS. 100% free and open.
-      </p>
-    </section>
-
-    <section className="card">
-      <h2 className="serif text-[26px] font-semibold text-fg">Feedback &amp; Support</h2>
-      <p className="mt-3 text-[15px] leading-7 text-fg/80">
-        Found a bug or have a suggestion? We'd love to hear from you.
-      </p>
-      <div className="mt-4">
-        <a href="mailto:feedback@fthmobile.app?subject=FTH%20Mobile%20Feedback" className="pill-primary no-underline">Send Feedback</a>
+    <div className="mt-14 flex flex-col items-center text-center">
+      <div className="grid h-[110px] w-[110px] place-items-center rounded-[28px] bg-bar">
+        <div className="text-center">
+          <p className="text-[34px] font-bold leading-none tracking-[0.06em] text-fg">FTH</p>
+          <p className="mt-1 text-[8px] font-light uppercase tracking-[0.18em] text-accent">Faith Tabernacle<br />Hymnbook</p>
+        </div>
       </div>
-    </section>
+      <p className="mt-5 text-[18px] font-medium text-fg">FTH Mobile</p>
+      <p className="mt-1 text-[14px] text-muted">Version 1.0 Beta</p>
+    </div>
 
-    <div className="pt-2">
-      <Link to="/" className="pill-outline no-underline">Back to Home</Link>
+    <div className="mt-10 border-t border-line" />
+
+    <div className="mt-6 space-y-3 pb-6 text-[14px] leading-7 text-muted">
+      <p>Faith Tabernacle Congregation Hymns (1–1000), arranged by Mark C. Agorson, with Bible reading, search, favourites and notes.</p>
+      <p>100% free · offline-ready · built for everyone.</p>
+      <div className="flex flex-wrap gap-3 pt-2">
+        <Link to="/feedback" className="pill-outline no-underline">Send feedback</Link>
+        <Link to="/settings" className="pill-outline no-underline">Settings</Link>
+      </div>
     </div>
   </div>
 }

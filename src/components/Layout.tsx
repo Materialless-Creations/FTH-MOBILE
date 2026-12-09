@@ -3,15 +3,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePrefs } from '../lib/prefs-context'
 import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
-import { HomeIcon, BibleIcon, HymnIcon, NotesIcon, HeartIcon, SearchIcon, JumpIcon, MenuIcon, CloseIcon } from './icons'
+import { HomeIcon, BibleIcon, HymnIcon, NotesIcon, SearchIcon, JumpIcon, MenuIcon, CloseIcon } from './icons'
 import Onboarding from './Onboarding'
 import Fuse from 'fuse.js'
 
 const nav = [
   { to: '/', label: 'Home', icon: HomeIcon },
+  { to: '/hymns', label: 'Hymn', icon: HymnIcon },
   { to: '/bible', label: 'Bible', icon: BibleIcon },
-  { to: '/hymns', label: 'Hymns', icon: HymnIcon },
-  { to: '/favorites', label: 'Saved', icon: HeartIcon },
   { to: '/notes', label: 'Notes', icon: NotesIcon },
 ]
 
@@ -34,15 +33,15 @@ export default function Layout() {
 
   return (
     <div className="min-h-dvh bg-canvas text-fg">
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/92 backdrop-blur-md">
-        <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-0 z-40 bg-bar">
+        <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between px-4 sm:px-6">
           <NavLink to="/" className="flex items-center gap-3 no-underline">
-            <div className="grid h-9 w-9 place-items-center rounded-[10px] border border-line bg-surface text-[13px] font-bold tracking-[0.08em] text-fg">
+            <div className="grid h-8 w-8 place-items-center rounded-[8px] bg-surface text-[12px] font-bold tracking-[0.08em] text-accent">
               <span className="serif">FTH</span>
             </div>
-            <span className="text-[15px] font-semibold tracking-[0.01em] text-fg">FTH</span>
+            <span className="text-[15px] font-bold tracking-[0.01em] text-fg">FTH</span>
           </NavLink>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <IconBtn label="Search (⌘K)" onClick={() => setSearchOpen(true)}><SearchIcon /></IconBtn>
             <IconBtn label="Quick jump" onClick={() => setJumpOpen(true)}><JumpIcon /></IconBtn>
             <IconBtn label="Theme & font" onClick={() => setMenuOpen(true)} className="hidden sm:inline-flex">
@@ -53,17 +52,20 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto min-h-[calc(100dvh-60px-76px)] max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:pt-8">
+      <main className="mx-auto min-h-[calc(100dvh-52px-76px)] max-w-6xl px-4 pb-28 pt-5 sm:px-6 sm:pt-6">
         <Outlet />
       </main>
 
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-canvas/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-lg grid-cols-5 px-2">
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-surface">
+        <div className="mx-auto grid max-w-lg grid-cols-4 px-2">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-3 text-[11px] font-medium tracking-[0.01em] no-underline transition-colors ${isActive ? 'text-fg' : 'text-muted hover:text-fg'}`
+              `flex flex-col items-center gap-1 py-3 text-[10px] font-medium tracking-[0.01em] no-underline transition-colors ${isActive ? 'text-accent' : 'text-muted hover:text-fg'}`
             }>
-              {({ isActive }) => (<><Icon active={isActive} /><span>{label}</span><span className={`mt-0.5 h-[3px] w-5 rounded-full ${isActive ? 'bg-accent' : 'bg-transparent'}`} /></>)}
+              {({ isActive }) => (<>
+              <span className={`grid h-8 w-16 place-items-center rounded-[8px] ${isActive ? 'bg-accent/15' : ''}`}><Icon active={isActive} /></span>
+              <span>{label}</span>
+            </>)}
             </NavLink>
           ))}
         </div>

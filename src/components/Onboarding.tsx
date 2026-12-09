@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const KEY = 'fth:onboarded'
 const STEPS = [
-  { title: 'Welcome to FTH Mobile', body: 'A companion for worship and study — Scripture and song in one fast, offline-ready place.', cta: 'Get started' },
-  { title: 'Read & Sing', body: 'Open the Bible or the hymnal instantly. 1,000 Faith Tabernacle Congregation Hymns with search by number, title, or lyric.', cta: 'Next' },
-  { title: 'Keep what matters', body: 'Write sermon and study notes that stay on your device. Type Hymn 47 or John 3:16 to auto-link.', cta: 'Start exploring' },
+  {
+    title: 'Welcome!',
+    body: 'Breach the gap between you and the Faith Tabernacle Hymn Book. Providing you learning materials, to learn and master your favourite hymns - from sol-fa to lyrics.',
+  },
+  {
+    title: 'Welcome!',
+    body: 'Read, listen and meditate on God’s word in just a button click. The word in the language best for you.',
+  },
+  {
+    title: 'Welcome!',
+    body: 'Remember everything important. A central place for your notes, ideas, lists and jottings. Access your notes anytime.',
+  },
 ]
 
 export default function Onboarding() {
+  const nav = useNavigate()
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(0)
 
@@ -17,23 +28,33 @@ export default function Onboarding() {
 
   if (!open) return null
 
-  const finish = () => { try { localStorage.setItem(KEY, '1') } catch { /* ignore */ }; setOpen(false) }
-  const next = () => { if (step < STEPS.length - 1) setStep(s => s + 1); else finish() }
+  const finish = (where = '/') => { try { localStorage.setItem(KEY, '1') } catch { /* ignore */ }; setOpen(false); nav(where) }
+  const next = () => { if (step < STEPS.length - 1) setStep(s => s + 1); else finish('/hymns') }
 
   const s = STEPS[step]
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-md rounded-[24px] border border-line bg-surface p-8 text-center shadow-2xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Step {step + 1} of {STEPS.length}</p>
-        <h2 className="serif mt-4 text-[28px] font-semibold leading-tight text-fg">{s.title}</h2>
-        <p className="mt-3 text-[15px] leading-7 text-muted">{s.body}</p>
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <button onClick={finish} className="pill-outline">Skip</button>
-          <button onClick={next} className="pill-primary">{s.cta}</button>
+    <div className="fixed inset-0 z-[60] flex flex-col bg-canvas px-7 pb-10 pt-5">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          {STEPS.map((_, i) => <span key={i} className={`rounded-full ${i === step ? 'h-1.5 w-1.5 bg-accent' : 'h-1 w-1 bg-muted'}`} />)}
         </div>
-        <div className="mt-6 flex justify-center gap-2">
-          {STEPS.map((_, i) => <span key={i} className={`h-1.5 w-6 rounded-full ${i === step ? 'bg-accent' : 'bg-line'}`} />)}
-        </div>
+        <button onClick={() => finish('/')} className="cursor-pointer border-0 bg-transparent text-[14px] font-bold text-accent">Skip</button>
+      </div>
+
+      <div className="mt-16">
+        <h1 className="text-[32px] font-bold leading-tight text-fg">{s.title}</h1>
+        <p className="mt-4 max-w-[319px] text-[16px] leading-7 text-muted">{s.body}</p>
+      </div>
+
+      <div className="mt-auto space-y-3">
+        {step === STEPS.length - 1 ? (
+          <>
+            <button onClick={() => finish('/')} className="h-11 w-full cursor-pointer rounded-[10px] border-0 bg-[#E6E6E8] text-[16px] font-bold text-accent">Go to Home</button>
+            <button onClick={() => finish('/hymns')} className="h-11 w-full cursor-pointer rounded-[10px] border-0 bg-accent text-[16px] font-bold text-white">Start reading</button>
+          </>
+        ) : (
+          <button onClick={next} className="h-11 w-full cursor-pointer rounded-[10px] border-0 bg-accent text-[16px] font-bold text-white">Continue</button>
+        )}
       </div>
     </div>
   )

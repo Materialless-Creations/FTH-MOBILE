@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
 import { loadFavorites, saveFavorites } from '../lib/store'
+import { ChevronLeft, HeartIcon } from '../components/icons'
 
 export default function Favorites() {
+  const nav = useNavigate()
   const [hymns, setHymns] = useState<Hymn[]>([])
   const [favNums, setFavNums] = useState<number[]>(loadFavorites())
   const [loading, setLoading] = useState(true)
@@ -22,40 +24,32 @@ export default function Favorites() {
     saveFavorites(next)
   }
 
-  return <div>
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Saved on this device</p>
-        <h1 className="serif mt-2 text-[40px] font-semibold leading-tight text-fg sm:text-[52px]">Favorites</h1>
-        <p className="mt-2 text-[14px] text-muted">{loading ? 'Loading…' : `${favHymns.length} hymn${favHymns.length === 1 ? '' : 's'} saved`}</p>
-      </div>
+  return <div className="mx-auto max-w-2xl">
+    <div className="flex items-center gap-3">
+      <button aria-label="Back" onClick={() => nav(-1)} className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-fg"><ChevronLeft /></button>
+      <h1 className="text-[24px] font-bold text-fg">Favourites</h1>
     </div>
 
-    {loading && <div className="card text-center text-muted">Loading…</div>}
+    {loading && <p className="mt-24 text-center text-[20px] font-medium text-fg">Loading…</p>}
 
     {!loading && favHymns.length === 0 && (
-      <div className="card py-12 text-center">
-        <p className="serif text-[24px] text-fg">No favorites yet.</p>
-        <p className="mt-2 text-[14px] text-muted">Open a hymn and tap the heart to save it here.</p>
-        <div className="mt-6"><Link to="/hymns" className="pill-primary no-underline">Browse Hymns</Link></div>
+      <div className="mt-24 flex flex-col items-center text-center">
+        <span className="text-fg"><HeartIcon /></span>
+        <p className="mt-6 max-w-[312px] text-[20px] font-medium leading-8 text-fg">Your favourite hymns will appear here</p>
+        <Link to="/hymns" className="pill-primary mt-8 no-underline">Browse Hymns</Link>
       </div>
     )}
 
-    <div className="grid gap-3">
+    <div className="mt-4 space-y-2 pb-4">
       {favHymns.map(h => (
-        <div key={h.number} className="card flex items-start gap-4" style={{ padding: '18px 20px' }}>
-          <Link to={`/hymns/${h.number}`} className="flex min-w-0 flex-1 items-start gap-4 no-underline">
-            <span className="mt-0.5 w-12 shrink-0 font-mono text-[13px] text-muted">{String(h.number).padStart(3,'0')}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[16px] font-semibold text-fg">{h.title}</span>
-              <span className="mt-1 block truncate text-[13px] text-muted">{h.firstLine}</span>
-              <span className="mt-2 flex flex-wrap gap-2 text-[11px] text-muted">
-                <span className="rounded-full border border-line px-2 py-0.5">{h.category}</span>
-                {h.timeSignature && <span className="font-mono">{h.timeSignature}</span>}
-              </span>
-            </span>
+        <div key={h.number} className="flex items-center justify-between gap-3 rounded-[10px] px-0 py-2">
+          <Link to={`/hymns/${h.number}`} className="min-w-0 flex-1 no-underline">
+            <p className="text-[18px] font-bold text-fg">FTH {h.number}</p>
+            <p className="mt-0.5 truncate text-[18px] font-normal text-fg">{h.title}</p>
           </Link>
-          <button onClick={() => remove(h.number)} aria-label="Remove favorite" className="shrink-0 cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[12px] text-muted hover:text-accent">Remove</button>
+          <button onClick={() => remove(h.number)} aria-label="Remove favourite" className="icon-btn shrink-0">
+            <span className="text-accent"><HeartIcon active /></span>
+          </button>
         </div>
       ))}
     </div>
