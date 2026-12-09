@@ -15,6 +15,7 @@ export default function Bible() {
   const [selCh, setSelCh] = useState(Number(chapter || 3))
   const [action, setAction] = useState<{ v: BibleVerse; book: BibleBook; ch: number } | null>(null)
   const [bookQuery, setBookQuery] = useState('')
+  const [refQuery, setRefQuery] = useState('')
 
   useEffect(() => { loadBible().then(setData).catch(e => setErr(String(e))) }, [])
   useEffect(() => { if (bookId) setSelBook(bookId); if (chapter) setSelCh(Number(chapter)) }, [bookId, chapter])
@@ -33,6 +34,29 @@ export default function Bible() {
   }, [data, book, selCh])
 
   const go = (bid: string, ch: number) => { setSelBook(bid); setSelCh(ch); nav(`/bible/${bid}/${ch}`) }
+  const submitRef = (e: React.FormEvent) => {
+    e.preventDefault()
+    const t = refQuery.trim()
+    if (!t || !data) return
+    // try book name + chapter[:verse]
+    const m = t.match(/^(.*?)[\s,]+(\d{1,3})(?::(\d{1,3}))?$/)
+    let bid = book?.id ?? 'jhn'
+    let ch = selCh
+    if (m) {
+      const name = m[1].trim().toLowerCase()
+      const found = data.books.find(b => b.name.toLowerCase() === name || b.id === name || b.name.toLowerCase().startsWith(name))
+      if (found) bid = found.id
+      ch = Number(m[2])
+    } else if (/^\d{1,3}$/.test(t)) {
+      ch = Number(t)
+    } else if (/^\d{1,3}:\d{1,3}$/.test(t)) {
+      const [c] = t.split(':'); ch = Number(c)
+    }
+    if (ch >= 1 && ch <= (data.books.find(b => b.id === bid)?.chapters ?? 999)) {
+      go(bid, ch)
+      setRefQuery('')
+    }
+  }
   const flatChapters = useMemo(() => {
     if (!data) return [] as { book: BibleBook; ch: number }[]
     const out: { book: BibleBook; ch: number }[] = []
@@ -57,6 +81,10 @@ export default function Bible() {
         <select value={book.id} onChange={e => go(e.target.value, 1)} className="h-11 rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none">
           {filteredBooks.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
         </select>
+        <form onSubmit={submitRef} className="flex gap-2">
+          <input value={refQuery} onChange={e => setRefQuery(e.target.value)} placeholder="Go to ch:verse…" className="h-11 w-full rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none placeholder:text-muted focus:border-accent/50 sm:w-40" />
+          <button type="submit" className="pill-primary shrink-0">Go</button>
+        </form>
         <select value={selCh} onChange={e => go(book.id, Number(e.target.value))} className="h-11 w-24 rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none">
           {Array.from({ length: book.chapters }, (_, i) => i + 1).map(c => <option key={c} value={c}>{c}</option>)}
         </select>
