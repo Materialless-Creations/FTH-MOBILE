@@ -54,9 +54,21 @@ export default function Bible() {
       </div>
     </div>
 
-    {audioOpen && <div className="mb-4 flex items-center justify-between rounded-[10px] bg-surface px-4 py-3">
-      <p className="text-[13px] text-muted">Audio Bible · {book.name} {selCh}</p>
-      <span className="text-[11px] text-muted">Audio not bundled yet</span>
+    {audioOpen && <div className="mb-4 rounded-[10px] bg-surface px-4 py-4">
+      <div className="flex items-center justify-between">
+        <p className="text-[13px] font-medium text-fg">Audio Bible · {book.name} {selCh}</p>
+        <span className="text-[11px] text-muted">1x</span>
+      </div>
+      <div className="mt-3 flex gap-1">
+        {verses.slice(0, 30).map((v, i) => <span key={v.v} className={`h-[3px] flex-1 rounded-full ${i === 0 ? 'bg-accent' : 'bg-line'}`} />)}
+        {verses.length === 0 && <span className="h-[3px] flex-1 rounded-full bg-line" />}
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-8 text-fg">
+        <button disabled className="opacity-50" aria-label="Rewind">⏮</button>
+        <button disabled className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#090723] opacity-60" aria-label="Play">▶</button>
+        <button disabled className="opacity-50" aria-label="Fast forward">⏭</button>
+      </div>
+      <p className="mt-2 text-center text-[11px] text-muted">Audio recordings are not bundled in this build.</p>
     </div>}
 
     <article>
