@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { loadBible, loadHymns } from '../lib/data'
 import { dailyHymnNumber, dailyVerseIndex } from '../lib/daily'
 import type { BibleData, Hymn } from '../lib/types'
-import { usePrefs } from '../lib/prefs-context'
+
+import { HeartIcon, BibleIcon, HymnIcon, NotesIcon } from '../components/icons'
 
 const CATEGORIES = [
   { id: 1, name: 'Praise / Opening' }, { id: 2, name: 'Prayer & Fasting' }, { id: 3, name: 'Holy Spirit' },
@@ -15,93 +16,106 @@ const CATEGORIES = [
   { id: 19, name: 'Children' }, { id: 20, name: 'Choruses' }, { id: 21, name: 'Closing' },
 ]
 
+function greeting() {
+  const h = new Date().getHours()
+  if (h < 12) return 'Good Morning'
+  if (h < 17) return 'Good Afternoon'
+  return 'Good Evening'
+}
+
 export default function Home() {
-  const { prefs } = usePrefs()
+
   const [hymn, setHymn] = useState<Hymn | null>(null)
   const [bible, setBible] = useState<BibleData | null>(null)
   useEffect(() => { loadHymns().then(d => setHymn(d.hymns.find(h => h.number === dailyHymnNumber(d.count)) ?? d.hymns[0])).catch(() => {}) }, [])
   useEffect(() => { loadBible().then(setBible).catch(() => {}) }, [])
 
   const votd = bible ? bible.votd[dailyVerseIndex(bible.votd.length)] : null
-  const lastBible = prefs.lastBible ?? { bookId: 'jhn', chapter: 3 }
-  const lastHymn = prefs.lastHymn ?? 1
 
-  return <div className="space-y-5 sm:space-y-6">
-    <section className="px-2 pb-4 pt-4 text-center sm:pb-8 sm:pt-8">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-muted">Faith Tabernacle Hymnal &amp; Companion</p>
-      <h1 className="serif mx-auto mt-5 max-w-3xl text-[42px] font-semibold leading-[1.06] tracking-[-0.02em] text-fg sm:text-[64px]">
-        The <span className="italic text-accent">Word</span> &amp; <span className="italic text-accent">Hymns.</span>
-        <br />For <span className="italic text-accent">Everyone.</span> 100% Free.
-      </h1>
-      <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-muted sm:text-[16px]">
-        Read Scripture, sing from the Faith Tabernacle Congregation hymnal, and keep your notes — all in one fast, offline-ready place.
-      </p>
-    </section>
+  const dateStr = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
 
-    <section className="card text-center">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Read &amp; Sing Online</p>
-      <h2 className="serif mt-3 text-[30px] font-semibold leading-tight text-fg sm:text-[36px]">A companion for worship and study.</h2>
-      <p className="mx-auto mt-3 max-w-lg text-[15px] leading-7 text-muted">Open the Bible or the hymnal instantly. No account, no clutter — just the words that matter.</p>
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <Link to={`/bible/${lastBible.bookId}/${lastBible.chapter}`} className="pill-primary no-underline">Continue Reading</Link>
-        <Link to={`/hymns/${lastHymn}`} className="pill-outline no-underline">Open Hymnal</Link>
+  const quickActions = [
+    { to: '/favorites', label: 'Favourites', icon: <HeartIcon /> },
+    { to: '/about', label: 'Feedback', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
+    { to: '/about', label: 'About', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> },
+    { to: '/', label: 'Settings', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> },
+  ]
+
+  return <div className="space-y-5">
+    {/* Greeting */}
+    <section className="flex items-start justify-between gap-4">
+      <div className="flex-1">
+        <p className="text-[13px] font-normal text-muted">{dateStr}</p>
+        <h1 className="serif mt-1 text-[32px] font-bold leading-tight text-fg sm:text-[36px]">{greeting()}</h1>
       </div>
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-[12px] font-bold text-fg">FTH</div>
     </section>
 
-    <section className="card text-center">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Today’s Verse &amp; Hymn</p>
-      <div className="mx-auto mt-5 max-w-2xl">
-        <p className="serif text-[24px] leading-[1.55] text-fg sm:text-[30px]">
-          {votd ? <>&ldquo;{votd.text}&rdquo;</> : <span className="text-muted">Loading verse…</span>}
+    {/* Verse of the Day card */}
+    <section className="grid gap-4 sm:grid-cols-[140px_1fr]">
+      <div className="card flex flex-col justify-between" style={{ padding: 16, minHeight: 180, background: 'linear-gradient(180deg, #222039, #040022)' }}>
+        <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">Verse Of The Day</p>
+        <p className="serif mt-2 text-[13px] font-medium leading-snug text-fg">
+          {votd ? votd.text : 'Loading verse…'}
         </p>
-        {votd && <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">{votd.reference} <span className="text-muted/70">· {votd.version}</span></p>}
+        {votd && <p className="mt-2 text-[10px] font-medium text-muted">{votd.reference}</p>}
       </div>
-      <div className="mx-auto mt-8 h-px w-16 bg-accent/60" />
-      <div className="mx-auto mt-8 max-w-xl">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Hymn of the Day</p>
-        {hymn ? (
+      <div className="flex flex-col justify-center gap-2">
+        {hymn && (
           <>
-            <p className="serif mt-3 text-[28px] font-semibold text-fg">{hymn.number}. {hymn.title}</p>
-            <p className="mt-2 text-[14px] text-muted line-clamp-2">{hymn.firstLine}</p>
+            <p className="text-[13px] text-muted">Hymn of the Day</p>
+            <p className="serif text-[22px] font-bold leading-tight text-fg">{hymn.number}. {hymn.title}</p>
+            <p className="text-[13px] text-muted line-clamp-2">{hymn.firstLine}</p>
+            <div className="mt-2">
+              <Link to={`/hymns/${hymn.number}`} className="pill-primary no-underline">Read Now</Link>
+            </div>
           </>
-        ) : <p className="mt-3 text-sm text-muted">Loading hymn…</p>}
-      </div>
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <Link to={hymn ? `/hymns/${hymn.number}` : '/hymns'} className="pill-primary no-underline">Read Now</Link>
-        <Link to="/bible" className="pill-outline no-underline">Open Bible</Link>
+        )}
       </div>
     </section>
 
-    <section className="card" style={{ background: 'linear-gradient(180deg, rgba(225,45,57,0.06), transparent 45%), var(--surface)' }}>
+    {/* Quick actions */}
+    <section>
+      <div className="grid grid-cols-4 gap-3">
+        {quickActions.map(a => (
+          <Link key={a.label} to={a.to} className="flex flex-col items-center gap-2 no-underline">
+            <div className="grid h-14 w-14 place-items-center rounded-[16px] bg-accent text-white shadow-lg">{a.icon}</div>
+            <span className="text-[12px] font-normal text-muted">{a.label}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+
+    {/* Content cards row */}
+    <section className="grid grid-cols-3 gap-3">
+      <Link to="/bible" className="card flex flex-col items-center justify-center gap-2 no-underline" style={{ padding: 12, minHeight: 120 }}>
+        <BibleIcon active={false} />
+        <span className="text-[12px] font-medium text-fg">Bible</span>
+      </Link>
+      <Link to="/hymns" className="card flex flex-col items-center justify-center gap-2 no-underline" style={{ padding: 12, minHeight: 120 }}>
+        <HymnIcon active={false} />
+        <span className="text-[12px] font-medium text-fg">Hymns</span>
+      </Link>
+      <Link to="/notes" className="card flex flex-col items-center justify-center gap-2 no-underline" style={{ padding: 12, minHeight: 120 }}>
+        <NotesIcon active={false} />
+        <span className="text-[12px] font-medium text-fg">Notes</span>
+      </Link>
+    </section>
+
+    {/* Topical categories */}
+    <section className="card" style={{ background: 'linear-gradient(180deg, rgba(255,118,69,0.06), transparent 45%), var(--surface)' }}>
       <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Hymns &amp; Verses About…</p>
-      <h2 className="serif mt-3 text-[30px] font-semibold text-fg sm:text-[34px]">Find what your heart needs.</h2>
-      <p className="mt-2 max-w-2xl text-[14px] leading-7 text-muted">Browse the 21 canonical topical categories of the Faith Tabernacle Congregation hymnal.</p>
-      <div className="mt-6 flex flex-wrap gap-2.5">
+      <h2 className="serif mt-2 text-[24px] font-semibold text-fg sm:text-[28px]">Find what your heart needs.</h2>
+      <p className="mt-2 text-[14px] leading-7 text-muted">Browse the 21 canonical topical categories of the Faith Tabernacle Congregation hymnal.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
         {CATEGORIES.map(c => <Link key={c.id} to={`/hymns?category=${c.id}`} className="pill-topic no-underline">{c.name}</Link>)}
       </div>
     </section>
 
-    <div className="grid gap-5 md:grid-cols-2">
-      <section className="card">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Audio &amp; Offline Companion</p>
-        <h3 className="serif mt-3 text-[26px] font-semibold text-fg">Ready when you are.</h3>
-        <p className="mt-3 text-[14px] leading-7 text-muted">FTH is a Progressive Web App. Once opened, hymns and Bible data cache on your device so you can read and sing even without a connection. Install it to your home screen for the full app experience.</p>
-        <div className="mt-5 flex items-center gap-3 text-[13px] text-muted">
-          <span className="inline-block h-2 w-2 rounded-full bg-green-500" /> Offline-capable · 1,000 hymns · KJV Bible
-        </div>
-      </section>
-      <section className="card">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Notes &amp; Study</p>
-        <h3 className="serif mt-3 text-[26px] font-semibold text-fg">Keep what matters.</h3>
-        <p className="mt-3 text-[14px] leading-7 text-muted">Write sermon and study notes that stay on your device. Type <span className="font-mono text-[12px] text-fg/80">Hymn 47</span> or <span className="font-mono text-[12px] text-fg/80">John 3:16</span> and FTH will link it automatically.</p>
-        <div className="mt-6"><Link to="/notes" className="pill-outline no-underline">Open Notes</Link></div>
-      </section>
-    </div>
-
-    <footer className="px-2 pb-6 pt-8 text-center text-[12px] leading-6 text-muted">
-      <p className="serif text-[16px] text-fg/80">Faith Tabernacle Congregation Hymns</p>
+    <footer className="px-2 pb-6 pt-4 text-center text-[12px] leading-6 text-muted">
+      <p className="serif text-[14px] text-fg/80">Faith Tabernacle Congregation Hymns</p>
       <p className="mt-1">1,000 hymns · Arranged by Mark C. Agorson · Built for everyone, 100% free.</p>
-      <p className="mt-3"><Link to="/about" className="text-muted no-underline hover:text-fg">About this app</Link></p>
+      <p className="mt-2"><Link to="/about" className="text-muted no-underline hover:text-fg">About this app</Link></p>
     </footer>
   </div>
 }
