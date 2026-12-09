@@ -16,5 +16,5 @@ export type BibleData = {
   verses: Record<string, Record<string, BibleVerse[]>> // bookId -> chapter -> verses
   votd: { id: string; reference: string; version: string; text: string; backgroundIndex?: number }[]
 }
-export type Note = { id: string; title: string; body: string; createdAt: number; updatedAt: number }
+export type Note = { id: string; title: string; body: string; createdAt: number; updatedAt: number; folder?: string }
 export type Prefs = { theme: 'dark'|'light'; fontSize: number; lastBible?: {bookId:string; chapter:number}; lastHymn?: number }

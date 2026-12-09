@@ -16,6 +16,7 @@ export default function Notes() {
   const [notes, setNotes] = useState<Note[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
+  const [folderFilter, setFolderFilter] = useState<string>('')
 
   useEffect(() => { (async () => {
     let ns = await loadNotes()
@@ -38,6 +39,8 @@ export default function Notes() {
   useEffect(() => { if (loaded) saveNotes(notes) }, [notes, loaded])
 
   const active = notes.find(n => n.id === activeId) ?? null
+  const folders = useMemo(() => Array.from(new Set(notes.map(n => n.folder).filter(Boolean) as string[])).sort(), [notes])
+  const visibleNotes = folderFilter ? notes.filter(n => n.folder === folderFilter) : notes
   const update = (patch: Partial<Note>) => { if (!active) return; setNotes(ns => ns.map(n => n.id === active.id ? { ...n, ...patch, updatedAt: Date.now() } : n)) }
   const create = () => { const n: Note = { id: uid(), title: 'New note', body: '', createdAt: Date.now(), updatedAt: Date.now() }; setNotes(ns => [n, ...ns]); setActiveId(n.id) }
   const remove = (id: string) => { setNotes(ns => { const next = ns.filter(n => n.id !== id); if (activeId === id) setActiveId(next[0]?.id ?? null); return next }) }
@@ -64,8 +67,14 @@ export default function Notes() {
 
     <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
       <div className="card" style={{ padding: 12 }}>
+        {folders.length > 0 && (
+          <div className="mb-2 flex flex-wrap gap-1.5 px-1">
+            <button onClick={() => setFolderFilter('')} className={`rounded-full border px-2.5 py-1 text-[11px] ${folderFilter==='' ? 'border-accent bg-accent/10 text-accent' : 'border-line text-muted'}`}>All</button>
+            {folders.map(f => <button key={f} onClick={() => setFolderFilter(f)} className={`rounded-full border px-2.5 py-1 text-[11px] ${folderFilter===f ? 'border-accent bg-accent/10 text-accent' : 'border-line text-muted'}`}>{f}</button>)}
+          </div>
+        )}
         <div className="max-h-[60vh] overflow-auto">
-          {notes.map(n => (
+          {visibleNotes.map(n => (
             <button key={n.id} onClick={() => setActiveId(n.id)} className={`mb-1 flex w-full cursor-pointer flex-col rounded-[12px] border-0 px-3 py-3 text-left transition ${n.id===activeId ? 'bg-white/7' : 'bg-transparent hover:bg-white/4'}`}>
               <span className="truncate text-[14px] font-medium text-fg">{n.title || 'Untitled note'}</span>
               <span className="mt-1 text-[12px] text-muted">{formatDate(n.updatedAt)}</span>
@@ -81,6 +90,9 @@ export default function Notes() {
             <div className="mb-4 flex items-start justify-between gap-3">
               <input value={active.title} onChange={e => update({ title: e.target.value })} placeholder="Note title" className="w-full border-0 bg-transparent serif text-[30px] font-semibold text-fg outline-none placeholder:text-muted/60" />
               <button onClick={() => remove(active.id)} className="shrink-0 cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[12px] text-muted hover:text-accent">Delete</button>
+            </div>
+            <div className="mb-4">
+              <input value={active.folder ?? ''} onChange={e => update({ folder: e.target.value.trim() || undefined })} placeholder="Folder (optional)" className="w-full rounded-[10px] border border-line bg-surface-2 px-3 py-2 text-[13px] text-fg outline-none placeholder:text-muted/60 focus:border-accent/50" />
             </div>
             <textarea value={active.body} onChange={e => update({ body: e.target.value })} placeholder="Write your note… Use Hymn 47 or John 3:16 to create links." className="min-h-[28vh] w-full resize-y border-0 bg-transparent text-[15px] leading-7 text-fg outline-none placeholder:text-muted/60" />
             <div className="mt-6 border-t border-line pt-5">
