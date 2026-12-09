@@ -14,12 +14,19 @@ export default function Bible() {
   const [selBook, setSelBook] = useState(bookId || 'jhn')
   const [selCh, setSelCh] = useState(Number(chapter || 3))
   const [action, setAction] = useState<{ v: BibleVerse; book: BibleBook; ch: number } | null>(null)
+  const [bookQuery, setBookQuery] = useState('')
 
   useEffect(() => { loadBible().then(setData).catch(e => setErr(String(e))) }, [])
   useEffect(() => { if (bookId) setSelBook(bookId); if (chapter) setSelCh(Number(chapter)) }, [bookId, chapter])
   useEffect(() => { if (bookId && chapter) setPrefs(p => ({ ...p, lastBible: { bookId, chapter: Number(chapter) } })) }, [bookId, chapter, setPrefs])
 
   const book = useMemo(() => data?.books.find(b => b.id === selBook) ?? data?.books[0], [data, selBook])
+  const filteredBooks = useMemo(() => {
+    if (!data) return []
+    const q = bookQuery.trim().toLowerCase()
+    if (!q) return data.books
+    return data.books.filter(b => b.name.toLowerCase().includes(q))
+  }, [data, bookQuery])
   const verses = useMemo(() => {
     if (!data || !book) return []
     return data.verses[book.id]?.[String(selCh)] ?? []
@@ -45,9 +52,10 @@ export default function Bible() {
         <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">Holy Bible · {data.translation.abbreviation}</p>
         <h1 className="serif mt-2 text-[40px] font-semibold leading-tight text-fg sm:text-[48px]">{book.name} <span className="text-muted">{selCh}</span></h1>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input value={bookQuery} onChange={e => setBookQuery(e.target.value)} placeholder="Search book…" className="h-11 rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none placeholder:text-muted focus:border-accent/50 sm:w-40" />
         <select value={book.id} onChange={e => go(e.target.value, 1)} className="h-11 rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none">
-          {data.books.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+          {filteredBooks.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
         </select>
         <select value={selCh} onChange={e => go(book.id, Number(e.target.value))} className="h-11 w-24 rounded-[12px] border border-line bg-surface px-3 text-sm text-fg outline-none">
           {Array.from({ length: book.chapters }, (_, i) => i + 1).map(c => <option key={c} value={c}>{c}</option>)}
