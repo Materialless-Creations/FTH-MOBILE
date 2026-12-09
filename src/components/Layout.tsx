@@ -21,6 +21,8 @@ export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const loc = useLocation()
   useEffect(() => { setMenuOpen(false) }, [loc.pathname])
+  // Full-screen subpages in the Figma designs have no bottom tab bar.
+  const hideNav = /^\/(favorites|feedback|settings|about|notes\/[^/]+|hymns\/number|hymns\/\d+\/sheet|bible\/search|bible\/versions)/.test(loc.pathname)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -52,11 +54,11 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto min-h-[calc(100dvh-52px-76px)] max-w-6xl px-4 pb-28 pt-5 sm:px-6 sm:pt-6">
+      <main className={`mx-auto ${hideNav ? 'pb-10' : 'pb-28'} min-h-[calc(100dvh-52px)] max-w-6xl px-4 pt-5 sm:px-6 sm:pt-6`}>
         <Outlet />
       </main>
 
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-surface">
+      {!hideNav && <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-surface">
         <div className="mx-auto grid max-w-lg grid-cols-4 px-2">
           {nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
@@ -69,7 +71,7 @@ export default function Layout() {
             </NavLink>
           ))}
         </div>
-      </nav>
+      </nav>}
 
       {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
       {jumpOpen && <JumpModal onClose={() => setJumpOpen(false)} />}

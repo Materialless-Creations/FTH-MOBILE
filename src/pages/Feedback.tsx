@@ -48,7 +48,7 @@ export default function Feedback() {
       <div ref={endRef} />
     </div>
 
-    <div className="sticky bottom-[84px] flex items-center gap-2 rounded-full bg-surface px-3 py-2">
+    <div className="sticky bottom-0 flex items-center gap-2 rounded-full bg-surface px-3 py-2">
       <span className="pl-1 text-[18px]">😊</span>
       <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send() }} placeholder="Type a message..." className="h-9 flex-1 border-0 bg-transparent text-[14px] text-fg outline-none placeholder:text-muted" />
       <button onClick={send} aria-label="Send" className="grid h-[44px] w-[44px] shrink-0 cursor-pointer place-items-center rounded-[20px] bg-accent text-white">
