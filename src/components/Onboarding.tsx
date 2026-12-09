@@ -19,12 +19,8 @@ const STEPS = [
 
 export default function Onboarding() {
   const nav = useNavigate()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => { try { return !localStorage.getItem(KEY) } catch { return false } })
   const [step, setStep] = useState(0)
-
-  useEffect(() => {
-    try { if (!localStorage.getItem(KEY)) setOpen(true) } catch { /* ignore */ }
-  }, [])
 
   if (!open) return null
 
