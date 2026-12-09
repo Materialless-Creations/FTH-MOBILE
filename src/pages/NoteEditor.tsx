@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { loadNotes, saveNotes, formatDate } from '../lib/store'
 import type { Note } from '../lib/types'
-import { ChevronLeft } from '../components/icons'
+import { CameraIcon, ChevronLeft, ClipIcon, MicIcon, PencilIcon } from '../components/icons'
 
 const BOOK_ALIASES: Record<string,string> = {
   genesis:'gen', gen:'gen', exodus:'exo', exo:'exo', leviticus:'lev', lev:'lev', numbers:'num', num:'num', deuteronomy:'deu', deu:'deu',
@@ -104,8 +104,13 @@ export default function NoteEditor() {
       <div className="text-[15px] leading-7 text-fg"><NotePreview body={note.body} /></div>
     </div>}
 
-    <div className="mt-6 flex items-center justify-between rounded-[10px] bg-bar px-4 py-2">
-      {['✏️', '📷', '🎤', '📎'].map((icon, i) => <button key={i} disabled className="cursor-default text-[18px] opacity-90" aria-label={['Write', 'Camera', 'Mic', 'Clip'][i]}>{icon}</button>)}
+    <div className="mt-6 flex items-center justify-between rounded-[10px] bg-bar px-4 py-2 text-fg">
+      {[
+        { icon: <PencilIcon />, label: 'Write' },
+        { icon: <CameraIcon />, label: 'Camera' },
+        { icon: <MicIcon />, label: 'Mic' },
+        { icon: <ClipIcon />, label: 'Attach' },
+      ].map(({ icon, label }) => <button key={label} disabled className="cursor-default opacity-90" aria-label={label}>{icon}</button>)}
     </div>
 
     <div className="mt-4 text-center">

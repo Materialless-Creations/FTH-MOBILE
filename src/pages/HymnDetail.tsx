@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { loadHymns } from '../lib/data'
 import type { Hymn } from '../lib/types'
-import { ChevronLeft, ChevronRight, HeartIcon } from '../components/icons'
+import { ArrowRightIcon, ChevronDown, ChevronLeft, ChevronRight, ForwardIcon, HeartIcon, MusicNoteIcon, PlayIcon, RewindIcon } from '../components/icons'
 import { usePrefs } from '../lib/prefs-context'
 import { isFavorite, toggleFavorite } from '../lib/store'
 
@@ -49,36 +49,38 @@ export default function HymnDetail() {
 
   return <div className="mx-auto max-w-2xl">
     {/* Top bar: ref + actions */}
-    <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="flex items-center justify-between gap-3">
       <p className="text-[24px] font-bold leading-none text-fg">FTH {hymn.number}</p>
       <div className="flex items-center gap-2">
         <button onClick={() => { toggleFavorite(hymn.number); setFav(v => !v) }} aria-label={fav ? 'Remove from favourites' : 'Add to favourites'} className="icon-btn">
           <span className={fav ? 'text-accent' : ''}><HeartIcon active={fav} /></span>
         </button>
-        <Link to={`/hymns/${hymn.number}/sheet`} aria-label="Music sheet" className="icon-btn no-underline">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 18V5l10-2v13" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="16" r="2" /></svg>
+        <Link to={`/hymns/${hymn.number}/sheet`} aria-label="Music sheet" className="icon-btn no-underline text-fg">
+          <MusicNoteIcon />
         </Link>
         <span className="icon-btn gap-1.5 text-[14px] font-medium">
-          English
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 9 6 6 6-6" /></svg>
+          English <ChevronDown />
         </span>
       </div>
     </div>
 
-    <h1 className="text-[24px] font-bold leading-tight text-fg">{hymn.title}</h1>
+    <h1 className="mt-4 text-[28px] font-bold leading-tight text-fg">{hymn.title}</h1>
     <p className="mt-1 text-[13px] text-muted">{hymn.category}{hymn.timeSignature ? ` · ${hymn.timeSignature}` : ''}</p>
 
-    <div className="mb-4 mt-3 flex flex-wrap items-center gap-2">
-      {PARTS.map(p => <button key={p} onClick={() => setPart(p)} className={`pill-topic ${part===p?'active':''}`}>{p}</button>)}
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+      <span className="text-[11px] uppercase tracking-[0.14em] text-muted">Part</span>
+      {PARTS.map(p => (
+        <button key={p} onClick={() => setPart(p)} className={`cursor-pointer border-0 bg-transparent p-0 text-[13px] ${part === p ? 'font-bold text-accent' : 'text-muted hover:text-fg'}`}>{p}</button>
+      ))}
     </div>
 
-    <article className="mt-2">
+    <article className="mt-6">
       {hymn.stanzas.map((s, si) => (
-        <div key={si} className="mb-7 last:mb-0">
+        <div key={si} className="mb-8 last:mb-0">
           {s.type === 'chorus' && <p className="mb-3 text-[20px] font-bold text-fg">Chorus:</p>}
           {s.type === 'refrain' && <p className="mb-3 text-[20px] font-bold text-fg">Refrain:</p>}
           {s.type === 'amen' ? <p className="text-[20px] font-medium text-fg">Amen.</p> : (
-            <div className={s.type === 'chorus' || s.type === 'refrain' ? 'pl-0' : ''}>
+            <div>
               {s.lines.map((l, li) => {
                 const dim = part !== 'All' && l.cue && !matchesPart(l.cue)
                 const hi = part !== 'All' && l.cue && matchesPart(l.cue)
@@ -95,20 +97,20 @@ export default function HymnDetail() {
       ))}
     </article>
 
-    {/* Dial pad jump */}
+    {/* Jump to hymn number */}
     <form onSubmit={submitJump} className="mt-8 flex items-center gap-3">
       <input inputMode="numeric" pattern="[0-9]*" value={jump} onChange={e => setJump(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="Type hymn number…" className="h-[46px] flex-1 rounded-[10px] border border-line bg-surface px-4 text-[15px] text-fg outline-none placeholder:text-muted focus:border-accent/60" />
       <button type="submit" aria-label="Go to hymn" className="grid h-[56px] w-[56px] shrink-0 cursor-pointer place-items-center rounded-[20px] bg-accent text-white">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        <ArrowRightIcon />
       </button>
     </form>
 
     {/* Music controls (no audio bundled) */}
-    <div className="mt-8 flex items-center justify-center gap-6 rounded-[10px] bg-surface px-4 py-4 text-muted">
-      <button aria-label="Rewind" disabled className="opacity-50">⏮</button>
-      <button aria-label="Play" disabled className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#090723] opacity-60">▶</button>
-      <button aria-label="Fast forward" disabled className="opacity-50">⏭</button>
-      <span className="text-[11px]">Audio not bundled yet</span>
+    <div className="mt-8 flex items-center justify-center gap-6 rounded-[10px] bg-surface px-4 py-4 text-fg">
+      <button aria-label="Rewind" disabled className="opacity-50"><RewindIcon /></button>
+      <button aria-label="Play" disabled className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#090723] opacity-60"><PlayIcon /></button>
+      <button aria-label="Fast forward" disabled className="opacity-50"><ForwardIcon /></button>
+      <span className="text-[11px] text-muted">Audio not bundled yet</span>
     </div>
 
     <div className="pointer-events-none fixed inset-x-0 bottom-[84px] z-30 mx-auto flex max-w-5xl justify-between px-4 sm:px-8">

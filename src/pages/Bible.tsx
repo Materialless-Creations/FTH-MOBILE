@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { loadBible } from '../lib/data'
 import type { BibleData, BibleBook, BibleVerse } from '../lib/types'
-import { ChevronLeft, ChevronRight } from '../components/icons'
+import { ChevronLeft, ChevronRight, ForwardIcon, PlayIcon, RewindIcon } from '../components/icons'
 import { usePrefs } from '../lib/prefs-context'
 
 export default function Bible() {
@@ -64,9 +64,9 @@ export default function Bible() {
         {verses.length === 0 && <span className="h-[3px] flex-1 rounded-full bg-line" />}
       </div>
       <div className="mt-4 flex items-center justify-center gap-8 text-fg">
-        <button disabled className="opacity-50" aria-label="Rewind">⏮</button>
-        <button disabled className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#090723] opacity-60" aria-label="Play">▶</button>
-        <button disabled className="opacity-50" aria-label="Fast forward">⏭</button>
+        <button disabled className="opacity-50" aria-label="Rewind"><RewindIcon /></button>
+        <button disabled className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#090723] opacity-60" aria-label="Play"><PlayIcon /></button>
+        <button disabled className="opacity-50" aria-label="Fast forward"><ForwardIcon /></button>
       </div>
       <p className="mt-2 text-center text-[11px] text-muted">Audio recordings are not bundled in this build.</p>
     </div>}
@@ -75,7 +75,7 @@ export default function Bible() {
       {verses.length === 0 ? (
         <div className="py-10 text-center">
           <p className="text-[24px] font-bold text-fg">Chapter text not available in this build.</p>
-          <p className="mx-auto mt-3 max-w-md text-[14px] leading-7 text-muted">This offline demo includes a curated KJV sample (947 verses across books). The reader is ready for a full KJV dataset drop-in.</p>
+          <p className="mx-auto mt-3 max-w-md text-[14px] leading-7 text-muted">The King James Version is bundled offline. If this chapter looks empty, try reloading the app once to refresh the cached Bible data.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {Object.keys(data.verses[book.id] ?? {}).slice(0, 12).map(ch => (
               <button key={ch} onClick={() => go(book.id, Number(ch))} className="pill-topic">Chapter {ch}</button>

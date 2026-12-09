@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChevronLeft } from '../components/icons'
+import { ChevronLeft, SendIcon, SmileIcon } from '../components/icons'
 
 type Msg = { id: string; from: 'user' | 'team'; text: string; ts: number }
 
@@ -49,10 +49,10 @@ export default function Feedback() {
     </div>
 
     <div className="sticky bottom-0 flex items-center gap-2 rounded-full bg-surface px-3 py-2">
-      <span className="pl-1 text-[18px]">😊</span>
+      <span className="pl-1 text-muted"><SmileIcon /></span>
       <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send() }} placeholder="Type a message..." className="h-9 flex-1 border-0 bg-transparent text-[14px] text-fg outline-none placeholder:text-muted" />
       <button onClick={send} aria-label="Send" className="grid h-[44px] w-[44px] shrink-0 cursor-pointer place-items-center rounded-[20px] bg-accent text-white">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m22 2-7 20-4-9-9-4z" /></svg>
+        <SendIcon />
       </button>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import { ChevronLeft } from '../components/icons'
+import { BackspaceIcon, ChevronLeft } from '../components/icons'
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫']
 
@@ -39,7 +39,7 @@ export default function NumberSearch() {
     <div className="mt-auto flex items-center justify-between pb-4">
       <button onClick={open} disabled={!num} className="rounded-[30px] bg-accent px-8 py-3 text-[20px] font-medium text-white disabled:opacity-40">Open</button>
       <button onClick={() => press('⌫')} aria-label="Backspace" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-accent text-white">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 6H8l-5 6 5 6h13z" /><path d="m11 10 5 5M16 10l-5 5" /></svg>
+        <BackspaceIcon />
       </button>
     </div>
   </div>
